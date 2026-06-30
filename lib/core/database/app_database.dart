@@ -129,6 +129,13 @@ class AppDatabase extends _$AppDatabase {
           ..limit(limit))
         .get();
   }
+
+  Future<List<ServiceRecord>> getRecentServiceRecords({int limit = 5}) {
+    return (select(serviceRecords)
+          ..orderBy([(tbl) => OrderingTerm.desc(tbl.serviceDate)])
+          ..limit(limit))
+        .get();
+  }
 }
 
 QueryExecutor _openConnection() {

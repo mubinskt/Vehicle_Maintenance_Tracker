@@ -20,6 +20,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
         await _database.getRecentExpenseTotal(from: monthStart);
     final nextServiceDue = await _database.getNextServiceDueDate();
     final recentExpensesRows = await _database.getRecentExpenses(limit: 5);
+    final recentServiceRows = await _database.getRecentServiceRecords(limit: 5);
 
     final recentExpenses = recentExpensesRows
         .map(
@@ -31,12 +32,24 @@ class DashboardRepositoryImpl implements DashboardRepository {
         )
         .toList();
 
+    final recentServices = recentServiceRows
+        .map(
+          (item) => DashboardServiceItem(
+            serviceType: item.serviceType,
+            cost: item.cost,
+            serviceDate: item.serviceDate,
+            odometer: item.odometer,
+          ),
+        )
+        .toList();
+
     return DashboardSummary(
       totalVehicles: totalVehicles,
       upcomingReminders: upcomingReminders,
       recentExpenseTotal: recentExpenseTotal,
       nextServiceDue: nextServiceDue,
       recentExpenses: recentExpenses,
+      recentServices: recentServices,
     );
   }
 }

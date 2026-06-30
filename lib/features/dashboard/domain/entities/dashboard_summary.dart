@@ -10,6 +10,20 @@ class DashboardExpenseItem {
   final DateTime expenseDate;
 }
 
+class DashboardServiceItem {
+  const DashboardServiceItem({
+    required this.serviceType,
+    required this.cost,
+    required this.serviceDate,
+    required this.odometer,
+  });
+
+  final String serviceType;
+  final double cost;
+  final DateTime serviceDate;
+  final int odometer;
+}
+
 class DashboardSummary {
   const DashboardSummary({
     required this.totalVehicles,
@@ -17,6 +31,7 @@ class DashboardSummary {
     required this.recentExpenseTotal,
     required this.nextServiceDue,
     required this.recentExpenses,
+    required this.recentServices,
   });
 
   final int totalVehicles;
@@ -24,4 +39,5 @@ class DashboardSummary {
   final double recentExpenseTotal;
   final DateTime? nextServiceDue;
   final List<DashboardExpenseItem> recentExpenses;
+  final List<DashboardServiceItem> recentServices;
 }
